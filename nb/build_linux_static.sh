@@ -1,4 +1,6 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# run on alpine
+sudo apk add git net-tools build-base automake autoconf meson ninja pkgconfig cmake linux-headers upx
 
 rm -rf objs
 mkdir -p objs/external
@@ -67,8 +69,18 @@ make -j8
 
 mkdir -p release
 cp objs/nginx release/nbng
+release/nbng -version
 
 rm -rf objs
+
+cd release
+pwd
+rm -rf nbng.linux.static.$(uname -m).tar.xz
+upx nbng
+mv nbng nbng.linux.static.$(uname -m)
+cd ..
+pwd
+ls -al release
 
 echo "===>> ALL DONE ==="
 
